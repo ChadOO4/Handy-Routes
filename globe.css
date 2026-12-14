@@ -1,0 +1,174 @@
+/* Styles for the interactive globe on community.html (drawn by globe.js).
+   Loaded after community.css, so it reuses that file's colour variables. */
+
+.globe-wrap {
+  gap: 0.9rem;
+  width: 100%;
+  min-width: 0;
+}
+
+/* The canvas is sized by CSS; globe.js reads clientWidth and scales the
+   drawing buffer to match, so a width MUST be set here. */
+.globe-canvas {
+  display: block;
+  width: min(380px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 25px 50px rgba(30, 90, 45, 0.35);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.globe-canvas.dragging { cursor: grabbing; }
+
+.globe-canvas:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 6px;
+}
+
+.globe-status {
+  max-width: 34ch;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--forest);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(46, 125, 63, 0.25);
+  border-radius: 14px;
+}
+
+.globe-status[hidden] { display: none; }
+
+/* Zoom, spin and reset buttons */
+.globe-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ctrl {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--forest);
+  background: #fff;
+  border: 1px solid rgba(46, 125, 63, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ctrl-text { font-size: 0.9rem; }
+
+.ctrl:hover { background: #e2f1d8; transform: translateY(-2px); }
+
+.ctrl[aria-pressed="true"] {
+  color: #fff;
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+.ctrl:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+/* Place buttons under the globe */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid rgba(46, 125, 63, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.chip:hover { background: #e2f1d8; transform: translateY(-2px); }
+
+.chip[aria-pressed="true"] {
+  color: #fff;
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+/* Info card for the selected place */
+.globe-card {
+  width: min(380px, 100%);
+  min-height: 150px;
+  padding: 1.1rem 1.3rem;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(46, 125, 63, 0.25);
+  border-radius: 22px;
+}
+
+.place-hint {
+  color: var(--forest);
+  font-size: 0.95rem;
+}
+
+.place-badge {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: #e2f1d8;
+  border-radius: 999px;
+}
+
+.place-name {
+  margin-top: 0.4rem;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+.place-country {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.place-text {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.place-link {
+  margin-top: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 820px) {
+  .globe-card { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctrl,
+  .chip { transition: none; }
+  .ctrl:hover,
+  .chip:hover { transform: none; }
+}
